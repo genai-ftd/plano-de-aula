@@ -21,11 +21,11 @@ import X from "lucide-react/dist/esm/icons/x.js"
 import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2.js"
 
 import ionicaLogo from "@/imports/image.png"
-import Passo1 from "@/imports/🖥️Passo1ContextoAnoSerieVazio/index"
-import Passo2 from "@/imports/🖥️Passo2TematicaBnccSelecionado/index"
-import Passo3 from "@/imports/🖥️Passo3AdaptacoesCriarPlanoInclusivoSelecionado/index"
-import PerfilScreen from "@/imports/🖥️Passo3AdaptacoesCriarPerfilDeAprendizagemPreenchido/index"
-import PlanoGerado from "@/imports/🖥️PlanoGeradoPerfilSelecionado14/index"
+import Passo1 from "@/imports/Passo1ContextoAnoSerieVazio/index"
+import Passo2 from "@/imports/Passo2TematicaBnccSelecionado/index"
+import Passo3 from "@/imports/Passo3AdaptacoesCriarPlanoInclusivoSelecionado/index"
+import PerfilScreen from "@/imports/Passo3AdaptacoesCriarPerfilDeAprendizagemPreenchido/index"
+import PlanoGerado from "@/imports/PlanoGeradoPerfilSelecionado14/index"
 
 /* MARKER-MAKE-KIT-INVOKED */
 
