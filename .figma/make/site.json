@@ -1,7 +1,9 @@
 {
-  "description": "Creates visually consistent landing pages by converting Markdown content into designs that follow established design system standards for seamless branding.",
+  "title": "iônica: Plano de aula com IA",
+  "description": "Monte planos de aula alinhados à BNCC em minutos, com adaptações inclusivas geradas por IA a partir do contexto da sua turma.",
+  "language": "pt-BR",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
