@@ -1,0 +1,10 @@
+{
+  "description": "Creates visually consistent landing pages by converting Markdown content into designs that follow established design system standards for seamless branding.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
