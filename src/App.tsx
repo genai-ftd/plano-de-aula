@@ -238,8 +238,12 @@ function Navbar() {
     <nav
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
-        background: scrolled ? "rgba(255,252,255,0.92)" : "transparent",
-        backdropFilter: scrolled ? "blur(16px)" : "none",
+        // Scrolled: solid glass bar. At the top: a soft white scrim that fades
+        // downward so the logo and nav links stay legible over the gradient.
+        background: scrolled
+          ? "rgba(255,252,255,0.92)"
+          : "linear-gradient(to bottom, rgba(255,252,255,0.85), rgba(255,252,255,0.55) 55%, rgba(255,252,255,0))",
+        backdropFilter: scrolled ? "blur(16px)" : "blur(4px)",
         borderBottom: scrolled ? `1px solid var(--ions-neutral-200)` : "1px solid transparent",
       }}
     >
@@ -458,23 +462,6 @@ export default function App() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left */}
             <div>
-              {/* Eyebrow */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 reveal"
-                style={{
-                  background: "rgba(92,8,160,0.92)",
-                  border: "1px solid rgba(255,255,255,0.5)",
-                  boxShadow: "0 4px 16px rgba(0,0,0,0.14)",
-                }}
-              >
-                <Sparkles size={14} style={{ color: "#fff" }} />
-                <span
-                  className="caption-desktop--mobile-font-caption-sm-semibold"
-                  style={{ color: "#fff" }}
-                >
-                  Novo · Beta Exclusivo
-                </span>
-              </div>
-
               <h1
                 className="headings-desktop-font-heading-xxl-extrabold mb-6 reveal reveal-delay-1"
                 style={{ color: "#fff", lineHeight: 1.15, textShadow: "0 2px 18px rgba(0,0,0,0.18)" }}
