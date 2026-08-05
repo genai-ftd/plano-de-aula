@@ -21,11 +21,12 @@ import X from "lucide-react/dist/esm/icons/x.js"
 import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2.js"
 
 import ionicaLogo from "@/imports/image.png"
-import Passo1 from "@/imports/Passo1ContextoAnoSerieVazio/index"
-import Passo2 from "@/imports/Passo2TematicaBnccSelecionado/index"
-import Passo3 from "@/imports/Passo3AdaptacoesCriarPlanoInclusivoSelecionado/index"
-import PerfilScreen from "@/imports/Passo3AdaptacoesCriarPerfilDeAprendizagemPreenchido/index"
-import PlanoGerado from "@/imports/PlanoGeradoPerfilSelecionado14/index"
+import { BorderBeam } from "@/components/ui/border-beam"
+import passo1Screenshot from "@/assets/screenshots/passo-1-preparar.png"
+import passo2Screenshot from "@/assets/screenshots/passo-2-definir.png"
+import passo3Screenshot from "@/assets/screenshots/passo-3-adaptar.png"
+import perfilScreenshot from "@/assets/screenshots/criar-perfil-aprendizagem.png"
+import planoGeradoScreenshot from "@/assets/screenshots/plano-gerado-historico.png"
 
 /* MARKER-MAKE-KIT-INVOKED */
 
@@ -49,49 +50,77 @@ function useScrollReveal() {
   }, [])
 }
 
-// ─── Screen Mockup ────────────────────────────────────────────────────────────
-// Scales a full-width (1366px) Figma-imported screen down to fit its container.
-function ScreenMockup({ children, nativeH = 900 }: { children: React.ReactNode; nativeH?: number }) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const [scale, setScale] = useState(0.44)
+// ─── Screenshot Card ──────────────────────────────────────────────────────────
+// Renders a real product screenshot, sized to its own dimensions, with a
+// beam animating around the border.
+function ScreenshotCard({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div
+      className="relative w-full overflow-hidden rounded-[8px]"
+      style={{ boxShadow: "0 24px 64px rgba(0,0,0,0.14)" }}
+    >
+      <img src={src} alt={alt} className="block h-auto w-full rounded-[8px]" />
+      <BorderBeam size={250} duration={10} borderWidth={2} colorFrom="#ff7500" colorTo="#8600f4" />
+    </div>
+  )
+}
+
+// ─── Hero Mesh Gradient Background ───────────────────────────────────────────
+// "Bloom Field" mesh gradient: one radial blob per palette colour, animated by
+// a requestAnimationFrame clock so each blob drifts around its anchor point.
+const MESH_GRAIN_LAYER =
+  "url(\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/></svg>\")"
+
+const MESH_BLOBS = [
+  { rgb: "209,51,201", cx: 65.58, cy: 46.03, stops: [10.28, 20.55, 30.83, 41.1], p1: 1.13, p2: 2.67 }, // Crimson
+  { rgb: "92,8,160", cx: 28.38, cy: 73.04, stops: [12.81, 25.63, 38.44, 51.25], p1: 3.42, p2: 0.84 }, // Indigo
+  { rgb: "231,104,0", cx: 52.62, cy: 18.32, stops: [17.01, 34.02, 51.04, 68.05], p1: 5.21, p2: 4.05 }, // Vermilion
+  { rgb: "255,255,255", cx: 79.22, cy: 84.38, stops: [18.06, 36.13, 54.19, 72.25], p1: 2.02, p2: 5.76 }, // White
+]
+
+function HeroMeshGradient() {
+  const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const update = () => {
-      if (containerRef.current) {
-        setScale(containerRef.current.offsetWidth / 1366)
-      }
-    }
-    update()
-    const ro = new ResizeObserver(update)
-    if (containerRef.current) ro.observe(containerRef.current)
-    return () => ro.disconnect()
-  }, [])
+    let raf = 0
+    const startedAt = performance.now()
 
-  const dispH = Math.round(nativeH * scale)
+    const tick = (now: number) => {
+      const t = (now - startedAt) / 1000
+      const ph = t * 0.4
+      const amt = 0.5
+
+      const layers = MESH_BLOBS.map((b) => {
+        const dx = (Math.sin(ph * 0.55 + b.p1) - Math.sin(b.p1)) * 14 * amt
+        const dy = (Math.sin(ph * 0.43 + b.p2) - Math.sin(b.p2)) * 14 * amt
+        const cx = b.cx + dx
+        const cy = b.cy + dy
+        const [s1, s2, s3, s4] = b.stops
+        return `radial-gradient(circle at ${cx}% ${cy}%, rgba(${b.rgb},1) 0%, rgba(${b.rgb},0.844) ${s1}%, rgba(${b.rgb},0.5) ${s2}%, rgba(${b.rgb},0.156) ${s3}%, rgba(${b.rgb},0) ${s4}%)`
+      })
+
+      if (ref.current) {
+        ref.current.style.backgroundImage = [MESH_GRAIN_LAYER, ...layers].join(", ")
+      }
+
+      raf = requestAnimationFrame(tick)
+    }
+
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
 
   return (
     <div
-      ref={containerRef}
+      ref={ref}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0"
       style={{
-        width: "100%",
-        height: dispH,
-        overflow: "hidden",
-        borderRadius: 16,
-        boxShadow: "0 24px 64px rgba(0,0,0,0.14)",
+        backgroundColor: "#FFFFFF",
+        backgroundSize: "120px 120px, auto, auto, auto, auto",
+        backgroundBlendMode: "overlay, normal, normal, normal, normal",
       }}
-    >
-      <div
-        style={{
-          width: 1366,
-          height: nativeH,
-          transform: `scale(${scale})`,
-          transformOrigin: "top left",
-          pointerEvents: "none",
-        }}
-      >
-        {children}
-      </div>
-    </div>
+    />
   )
 }
 
@@ -474,8 +503,9 @@ export default function App() {
       <Navbar />
 
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}
-      <section id="hero" className="pt-32 pb-24 px-6 overflow-hidden" style={{ background: "var(--ions-neutral-50)" }}>
-        <div className="max-w-7xl mx-auto">
+      <section id="hero" className="relative pt-32 pb-24 px-6 overflow-hidden">
+        <HeroMeshGradient />
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left */}
             <div>
@@ -780,13 +810,12 @@ export default function App() {
               )}
             </div>
 
-            {/* Real Figma screen screenshots */}
+            {/* Real product screenshots */}
             <div className="reveal reveal-delay-2">
-              <ScreenMockup nativeH={920}>
-                {activeStep === 1 && <Passo1 />}
-                {activeStep === 2 && <Passo2 />}
-                {activeStep === 3 && <Passo3 />}
-              </ScreenMockup>
+              <ScreenshotCard
+                src={[passo1Screenshot, passo2Screenshot, passo3Screenshot][activeStep - 1]}
+                alt={`Tela do passo ${activeStep} — ${steps[activeStep - 1].label}`}
+              />
             </div>
           </div>
         </div>
@@ -895,9 +924,7 @@ export default function App() {
 
             {/* Right — real profile screen */}
             <div className="reveal reveal-delay-2">
-              <ScreenMockup nativeH={920}>
-                <PerfilScreen />
-              </ScreenMockup>
+              <ScreenshotCard src={perfilScreenshot} alt="Modal para criar perfil de aprendizagem" />
             </div>
           </div>
         </div>
@@ -960,9 +987,7 @@ export default function App() {
 
             {/* Real generated plan screen */}
             <div className="reveal reveal-delay-2">
-              <ScreenMockup nativeH={1000}>
-                <PlanoGerado />
-              </ScreenMockup>
+              <ScreenshotCard src={planoGeradoScreenshot} alt="Plano de aula gerado, tela de histórico" />
             </div>
           </div>
         </div>
