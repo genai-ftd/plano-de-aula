@@ -432,6 +432,10 @@ export default function App() {
       q: "Posso exportar o plano?",
       a: "Sim. Os planos podem ser exportados em PDF ou .docx para impressão, edição ou compartilhamento.",
     },
+    {
+      q: "Existe algum limite para gerar planos de aula?",
+      a: "Sim. Inicialmente, cada professor poderá gerar cerca de 20 planos por dia. A própria ferramenta avisará quando você estiver próximo do limite.",
+    },
   ]
 
   return (
@@ -467,7 +471,7 @@ export default function App() {
                 style={{ color: "#fff", lineHeight: 1.15, textShadow: "0 2px 18px rgba(0,0,0,0.18)" }}
               >
                 Planeje aulas completas em minutos com o apoio da{" "}
-                <span style={{ color: "#FFE1B0" }}>Inteligência Artificial.</span>
+                <span style={{ color: "#FFE1B0" }}>Inteligência iônica</span>
               </h1>
 
               <p
@@ -989,7 +993,7 @@ export default function App() {
             className="headings-desktop-font-heading-xl-extrabold mb-6"
             style={{ color: "var(--ions-neutral-900)" }}
           >
-            Seu próximo plano de aula começa aqui.
+            O planejamento da sua próxima aula começa em poucos cliques.
           </h2>
           <p
             className="body-desktop--mobile-font-body-lg-regular mb-10"
