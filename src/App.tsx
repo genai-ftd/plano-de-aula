@@ -437,10 +437,21 @@ export default function App() {
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}
       <section id="hero" className="relative pt-32 pb-24 px-6 overflow-hidden">
         <HeroMeshGradient />
+        {/* Contrast scrim: darkens the top-left text zone (where the gradient can
+            drift toward white) just enough that white copy always stays legible,
+            fading out fast so the gradient stays vivid on the right and centre. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            background:
+              "radial-gradient(130% 120% at 0% 0%, rgba(40,8,54,0.46) 0%, rgba(40,8,54,0.20) 32%, rgba(40,8,54,0) 62%)",
+          }}
+        />
         {/* Smooth fade from the gradient into the white sections below */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 z-[1]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 z-[2]"
           style={{ background: "linear-gradient(to bottom, rgba(255,252,255,0), var(--ions-neutral-50))" }}
         />
         <div className="max-w-7xl mx-auto relative z-10">
@@ -450,10 +461,9 @@ export default function App() {
               {/* Eyebrow */}
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 reveal"
                 style={{
-                  background: "rgba(92,8,160,0.85)",
-                  border: "1px solid rgba(255,255,255,0.45)",
-                  backdropFilter: "blur(6px)",
-                  boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
+                  background: "rgba(92,8,160,0.92)",
+                  border: "1px solid rgba(255,255,255,0.5)",
+                  boxShadow: "0 4px 16px rgba(0,0,0,0.14)",
                 }}
               >
                 <Sparkles size={14} style={{ color: "#fff" }} />
@@ -523,16 +533,16 @@ export default function App() {
                 ].map(({ icon: Icon, label }) => (
                   <div
                     key={label}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-full text-sm"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium"
                     style={{
-                      border: "1px solid rgba(255,255,255,0.5)",
-                      background: "rgba(255,255,255,0.16)",
-                      backdropFilter: "blur(6px)",
-                      color: "#fff",
+                      border: "1px solid rgba(255,255,255,0.7)",
+                      background: "rgba(255,255,255,0.94)",
+                      color: "var(--ions-neutral-900)",
                       fontFamily: '"Plus Jakarta Sans", sans-serif',
+                      boxShadow: "0 4px 14px rgba(40,8,54,0.14)",
                     }}
                   >
-                    <Icon size={14} style={{ color: "#fff" }} />
+                    <Icon size={14} style={{ color: "var(--ions-secondary)" }} />
                     {label}
                   </div>
                 ))}
@@ -883,9 +893,9 @@ export default function App() {
               <ScreenshotCard
                 src={perfilScreenshot}
                 alt="Modal para criar perfil de aprendizagem"
-                width={712}
-                height={785}
-                maxWidth={712}
+                width={693}
+                height={767}
+                maxWidth={693}
               />
             </div>
           </div>
