@@ -64,21 +64,21 @@ html {
 /* Typography scale (restored from the Figma design system) */
 .headings-desktop-font-heading-xxl-extrabold {
   font-family: "Poppins", sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.25rem, 1.7rem + 2.5vw, 3.5rem);
   line-height: 1.15;
 }
 
 .headings-desktop-font-heading-xl-extrabold {
   font-family: "Poppins", sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2rem, 1.6rem + 1.8vw, 2.75rem);
   line-height: 1.2;
 }
 
 .headings-desktop-font-heading-lg-extrabold {
   font-family: "Poppins", sans-serif;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem);
   line-height: 1.25;
 }
