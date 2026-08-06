@@ -373,17 +373,17 @@ export default function App() {
     {
       n: 1,
       label: "Preparar",
-      desc: "Escolha o ano ou série, a disciplina, a quantidade de aulas e a duração de cada encontro.",
+      desc: "Escolha o ano ou série, o componente curricular, a quantidade de aulas e a duração de cada uma delas.",
     },
     {
       n: 2,
       label: "Definir",
-      desc: "Informe o tema da aula e, se desejar, vincule habilidades da BNCC para enriquecer o planejamento.",
+      desc: "Defina o tema da aula e, se desejar, adicione habilidades da BNCC para complementar seu planejamento.",
     },
     {
       n: 3,
       label: "Adaptar",
-      desc: "Selecione recursos pedagógicos e personalize o plano utilizando Perfis de Aprendizagem.",
+      desc: "Adeque o plano com recursos pedagógicos e Perfis de aprendizagem para atender às necessidades da turma.",
     },
   ]
 
@@ -395,46 +395,50 @@ export default function App() {
   ]
 
   const featureGrid = [
-    { icon: Pencil, title: "Editar", desc: "Faça ajustes diretamente no texto." },
-    { icon: Save, title: "Salvar", desc: "Crie sua biblioteca pessoal de planos." },
-    { icon: History, title: "Histórico", desc: "Todos os planos gerados ficam organizados automaticamente." },
-    { icon: RefreshCw, title: "Gerar novamente", desc: "Solicite uma nova versão mantendo a anterior salva." },
-    { icon: FileText, title: "Exportar", desc: "Baixe seu plano em PDF ou .docx para edição e impressão." },
-    { icon: Copy, title: "Duplicar", desc: "Crie rapidamente uma nova versão de qualquer plano salvo." },
+    { icon: Pencil, title: "Editar", desc: "Faça ajustes diretamente no texto" },
+    { icon: Save, title: "Salvar", desc: "Crie sua biblioteca pessoal de planos" },
+    { icon: History, title: "Histórico", desc: "Todos os planos gerados ficam organizados automaticamente" },
+    { icon: RefreshCw, title: "Gerar novamente", desc: "Solicite uma nova versão mantendo a anterior salva" },
+    { icon: FileText, title: "Exportar", desc: "Baixe seu plano em PDF ou .docx para edição e impressão" },
+    { icon: Copy, title: "Duplicar", desc: "Crie rapidamente uma cópia de qualquer plano salvo" },
   ]
 
   const faqItems = [
     {
-      q: "Como acesso o Plano de Aula?",
-      a: "Na página inicial da Iônica, clique em Inteligência Iônica e selecione Criar plano de aula. A ferramenta será aberta em uma nova aba.",
+      q: "Como acesso o Plano de aula?",
+      a: "Na página inicial da iônica, vá em Inteligência iônica e selecione Criar plano de aula. A ferramenta será aberta em uma nova aba para você começar o planejamento.",
     },
     {
       q: "Quais informações preciso preencher?",
-      a: "Basta informar ano ou série, disciplina, quantidade de aulas, duração, tema da aula e, opcionalmente, habilidades da BNCC e recursos para adaptação.",
+      a: "Informe o ano ou série, o componente curricular, a quantidade de aulas, duração e o tema da aula. Se desejar, você também pode adicionar habilidades da BNCC e recursos para personalizar e adaptar o plano.",
     },
     {
-      q: "Os Perfis de Aprendizagem são obrigatórios?",
-      a: "Não. Eles são opcionais. Entretanto, caso você escolha adaptar o plano, será necessário selecionar pelo menos um perfil.",
+      q: "Os Perfis de aprendizagem são obrigatórios?",
+      a: "Não. Eles são opcionais. Porém se você optar por adaptar o plano, será necessário adicionar pelo menos um perfil para continuar.",
     },
     {
       q: "Posso editar o plano depois que ele for criado?",
-      a: "Sim. Todo o conteúdo pode ser ajustado diretamente na tela antes de ser salvo ou exportado.",
+      a: "Sim. Você pode revisar, ajustar e complementar o plano diretamente na tela antes de salvar ou exportar.",
     },
     {
       q: "Onde ficam os planos criados?",
-      a: "Todos os planos gerados são armazenados automaticamente no Histórico. Os favoritos podem ser organizados na aba Salvos.",
+      a: "Todos os planos gerados ficam disponíveis no Histórico. Os planos favoritados podem ser encontrados na aba Salvos.",
     },
     {
       q: "Posso criar diferentes versões do mesmo plano?",
-      a: "Sim. Utilize a opção Gerar novamente para solicitar uma nova versão ou Duplicar para criar uma cópia editável de um plano salvo.",
+      a: "Sim. Use a opção Gerar novamente para criar uma nova versão do plano ou Duplicar para fazer uma cópia editável de um plano já salvo.",
     },
     {
       q: "Posso exportar o plano?",
-      a: "Sim. Os planos podem ser exportados em PDF ou .docx para impressão, edição ou compartilhamento.",
+      a: "Sim. Você pode exportar seus planos em PDF ou DOCX para imprimir, editar ou compartilhar quando quiser.",
     },
     {
       q: "Existe algum limite para gerar planos de aula?",
-      a: "Sim. Inicialmente, cada professor poderá gerar cerca de 20 planos por dia. A própria ferramenta avisará quando você estiver próximo do limite.",
+      a: "Sim. Atualmente, cada professor(a) pode gerar até 20 planos por dia. Caso você esteja próximo do limite, eu te avisarei.",
+    },
+    {
+      q: "O plano de aula será conectado aos materiais da FTD?",
+      a: "Não. Nesta primeira versão, os planos de aula são gerados a partir das informações fornecidas por você e dos recursos da Inteligência iônica, sem integração direta com os materiais didáticos da FTD.",
     },
   ]
 
@@ -470,17 +474,16 @@ export default function App() {
                 className="headings-desktop-font-heading-xxl-extrabold mb-6 reveal reveal-delay-1"
                 style={{ color: "#fff", lineHeight: 1.15, textShadow: "0 2px 18px rgba(0,0,0,0.18)" }}
               >
-                Planeje aulas completas em minutos com o apoio da{" "}
-                <span style={{ color: "#FFE1B0" }}>Inteligência iônica</span>
+                Planeje aulas completas em minutos com a{" "}
+                <span style={{ color: "#FFE1B0" }}>inteligência iônica</span>
               </h1>
 
               <p
                 className="body-desktop--mobile-font-body-lg-regular mb-10 reveal reveal-delay-2"
                 style={{ color: "rgba(255,255,255,0.94)", maxWidth: 480, textShadow: "0 1px 12px rgba(0,0,0,0.16)" }}
               >
-                Crie, personalize e adapte seus planos de aula de forma simples e rápida. A Inteligência Iônica
-                organiza a estrutura do planejamento para que você possa dedicar mais tempo ao que realmente importa:
-                ensinar.
+                Crie, personalize e adapte planos de aula com mais agilidade. A Inteligência iônica organiza o
+                planejamento para que você tenha mais tempo para ensinar e acompanhar suas turmas.
               </p>
 
               <div className="flex flex-wrap gap-4 mb-12 reveal reveal-delay-3">
@@ -496,7 +499,7 @@ export default function App() {
                     boxShadow: CTA_SHADOW,
                   }}
                 >
-                  Começar agora
+                  Criar plano de aula
                   <ArrowRight size={18} />
                 </a>
                 <a
@@ -509,7 +512,7 @@ export default function App() {
                     boxShadow: "0 6px 20px rgba(0,0,0,0.10)",
                   }}
                 >
-                  Ver como funciona
+                  Saber como funciona
                   <ChevronRight size={18} />
                 </a>
               </div>
@@ -520,7 +523,7 @@ export default function App() {
                   { icon: Brain, label: "IA" },
                   { icon: BookOpen, label: "BNCC" },
                   { icon: Users, label: "Perfis de aprendizagem" },
-                  { icon: FileDown, label: "Exportação em PDF e .docx" },
+                  { icon: FileDown, label: "Baixe em .PDF e .DOCX" },
                 ].map(({ icon: Icon, label }) => (
                   <div
                     key={label}
@@ -598,7 +601,7 @@ export default function App() {
               style={{ color: "var(--ions-neutral-900)" }}
             >
               Menos tempo organizando.{" "}
-              <span style={{ color: "var(--ions-primary)" }}>Mais tempo ensinando.</span>
+              <span style={{ color: "var(--ions-primary)" }}>Mais tempo ensinando</span>
             </h2>
           </div>
 
@@ -607,19 +610,19 @@ export default function App() {
               {
                 icon: LayoutList,
                 title: "Planejamento guiado",
-                desc: "Monte um plano completo seguindo um fluxo simples e intuitivo, dividido em etapas.",
+                desc: "Crie seu plano de aula em poucos passos com uma jornada simples e organizada",
                 delay: "reveal-delay-1",
               },
               {
                 icon: Wand2,
                 title: "IA como ponto de partida",
-                desc: "Receba uma primeira versão estruturada do plano e personalize cada detalhe conforme sua realidade.",
+                desc: "Receba uma sugestão inicial de plano e faça ajustes que fizerem sentido para sua turma",
                 delay: "reveal-delay-2",
               },
               {
                 icon: Accessibility,
                 title: "Planejamento adaptado",
-                desc: "Considere diferentes perfis de aprendizagem para criar experiências mais inclusivas para suas turmas.",
+                desc: "Personalize suas aulas considerando diferentes perfis de aprendizagem e necessidades da turma",
                 delay: "reveal-delay-3",
               },
             ].map(({ icon: Icon, title, desc, delay }) => (
@@ -676,7 +679,7 @@ export default function App() {
               className="headings-desktop-font-heading-lg-extrabold"
               style={{ color: "var(--ions-neutral-900)" }}
             >
-              Como funciona
+              Como criar um plano de aula
             </h2>
           </div>
 
@@ -797,20 +800,14 @@ export default function App() {
                 className="headings-desktop-font-heading-lg-extrabold mb-4"
                 style={{ color: "var(--ions-neutral-900)" }}
               >
-                Personalize para diferentes realidades
+                Planeje para diferentes formas de aprender
               </h2>
-              <p
-                className="headings-desktop-font-heading-xs-regular mb-6"
-                style={{ color: "var(--ions-neutral-900)" }}
-              >
-                Ensine considerando as necessidades de cada turma.
-              </p>
               <p
                 className="body-desktop--mobile-font-body-lg-regular mb-10"
                 style={{ color: "var(--ions-neutral-700)" }}
               >
-                Os Perfis de Aprendizagem permitem cadastrar características pedagógicas específicas dos estudantes ou
-                das turmas, tornando o planejamento ainda mais contextualizado.
+                Com os Perfis de aprendizagem seus planos ficam mais alinhados às necessidades, ritmos e formas de
+                aprender de cada turma.
               </p>
 
               <div className="space-y-4 mb-8">
@@ -818,17 +815,17 @@ export default function App() {
                   {
                     icon: Users,
                     title: "Criar perfis",
-                    desc: "Cadastre perfis personalizados para diferentes contextos de aprendizagem.",
+                    desc: "Cadastre perfis personalizados para diferentes contextos de aprendizagem",
                   },
                   {
                     icon: CheckCircle2,
                     title: "Selecionar perfis",
-                    desc: "Utilize um ou mais perfis durante a criação do plano.",
+                    desc: "Utilize um ou mais perfis durante a criação do plano",
                   },
                   {
                     icon: Brain,
                     title: "Visualizar adaptações",
-                    desc: "Consulte rapidamente as adaptações específicas para cada perfil.",
+                    desc: "Consulte rapidamente as adaptações específicas para cada perfil",
                   },
                 ].map(({ icon: Icon, title, desc }) => (
                   <div
@@ -874,7 +871,7 @@ export default function App() {
                   style={{ color: "var(--ions-primary-dark)" }}
                 >
                   A adaptação é opcional. Caso ela seja ativada durante a criação do plano, será necessário selecionar
-                  pelo menos um Perfil de Aprendizagem.
+                  pelo menos um Perfil de aprendizagem para continuar
                 </p>
               </div>
             </div>
@@ -910,7 +907,7 @@ export default function App() {
               className="headings-desktop-font-heading-lg-extrabold"
               style={{ color: "var(--ions-neutral-900)" }}
             >
-              Continue trabalhando do seu jeito.
+              Continue trabalhando do seu jeito
             </h2>
           </div>
 
@@ -977,6 +974,21 @@ export default function App() {
               <FaqItem key={item.q} question={item.q} answer={item.a} />
             ))}
           </div>
+          <p
+            className="body-desktop--mobile-font-body-lg-regular text-center mt-10 reveal reveal-delay-2"
+            style={{ color: "var(--ions-neutral-700)" }}
+          >
+            Ainda tem dúvidas sobre o Plano de aula? Consulte o artigo{" "}
+            <a
+              href={HELP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "var(--ions-secondary)", fontWeight: 600 }}
+            >
+              Como criar e gerenciar um Plano de Aula com IA
+            </a>{" "}
+            na minha Central de ajuda e descubra como aproveitar todos os recursos da ferramenta.
+          </p>
         </div>
       </section>
 
@@ -993,14 +1005,14 @@ export default function App() {
             className="headings-desktop-font-heading-xl-extrabold mb-6"
             style={{ color: "var(--ions-neutral-900)" }}
           >
-            O planejamento da sua próxima aula começa em poucos cliques.
+            O planejamento da sua próxima aula começa em poucos cliques
           </h2>
           <p
             className="body-desktop--mobile-font-body-lg-regular mb-10"
             style={{ color: "var(--ions-neutral-700)" }}
           >
-            Experimente a nova Inteligência Iônica e descubra uma forma mais prática de planejar suas aulas,
-            personalizar conteúdos e organizar seus planejamentos.
+            Crie planos de aula com mais agilidade, personalize conteúdos para suas turmas e organize seus
+            planejamentos com o apoio da Inteligência iônica
           </p>
           <a
             href={APP_URL}
@@ -1021,7 +1033,7 @@ export default function App() {
             className="caption-desktop--mobile-font-caption-sm-regular"
             style={{ color: "var(--ions-neutral-500)" }}
           >
-            Obrigado por fazer parte das primeiras escolas a construir esta experiência conosco.
+            Obrigada por fazer parte das primeiras escolas a experimentar essa novidade!
           </p>
         </div>
       </section>
@@ -1048,7 +1060,7 @@ export default function App() {
                 className="body-desktop--mobile-font-body-sm-regular mb-6"
                 style={{ color: "var(--ions-neutral-700)", maxWidth: 320 }}
               >
-                A Inteligência Iônica ajuda educadores a planejar aulas completas em minutos, com o apoio da
+                A Inteligência iônica ajuda educadores a planejar aulas completas em minutos, com o apoio da
                 Inteligência Artificial e alinhamento à BNCC.
               </p>
               <div className="flex items-center gap-3">
