@@ -395,12 +395,12 @@ export default function App() {
   ]
 
   const featureGrid = [
-    { icon: Pencil, title: "editar", desc: "Faça ajustes diretamente no texto" },
-    { icon: Save, title: "salvar", desc: "Crie sua biblioteca pessoal de planos" },
-    { icon: History, title: "histórico", desc: "Todos os planos gerados ficam organizados automaticamente" },
-    { icon: RefreshCw, title: "gerar novamente", desc: "Solicite uma nova versão mantendo a anterior salva" },
-    { icon: FileText, title: "exportar", desc: "Baixe seu plano em PDF ou .docx para edição e impressão" },
-    { icon: Copy, title: "duplicar", desc: "Crie rapidamente uma cópia de qualquer plano salvo" },
+    { icon: Pencil, title: "Editar", desc: "Faça ajustes diretamente no texto" },
+    { icon: Save, title: "Salvar", desc: "Crie sua biblioteca pessoal de planos" },
+    { icon: History, title: "Histórico", desc: "Todos os planos gerados ficam organizados automaticamente" },
+    { icon: RefreshCw, title: "Gerar novamente", desc: "Solicite uma nova versão mantendo a anterior salva" },
+    { icon: FileText, title: "Exportar", desc: "Baixe seu plano em PDF ou .docx para edição e impressão" },
+    { icon: Copy, title: "Duplicar", desc: "Crie rapidamente uma cópia de qualquer plano salvo" },
   ]
 
   const faqItems = [
@@ -474,19 +474,8 @@ export default function App() {
                 className="headings-desktop-font-heading-xxl-extrabold mb-6 reveal reveal-delay-1"
                 style={{ color: "#fff", lineHeight: 1.15, textShadow: "0 2px 18px rgba(0,0,0,0.18)" }}
               >
-                planeje aulas completas em minutos com a{" "}
-                <span
-                  style={{
-                    background: "#FFE1B0",
-                    color: "var(--ions-neutral-900)",
-                    borderRadius: "0.35em",
-                    padding: "0.04em 0.3em",
-                    WebkitBoxDecorationBreak: "clone",
-                    boxDecorationBreak: "clone",
-                  }}
-                >
-                  inteligência iônica
-                </span>
+                Planeje aulas completas em minutos com a{" "}
+                <span style={{ color: "#FFE1B0" }}>inteligência iônica</span>
               </h1>
 
               <p
@@ -611,19 +600,8 @@ export default function App() {
               className="headings-desktop-font-heading-lg-extrabold mb-4"
               style={{ color: "var(--ions-neutral-900)" }}
             >
-              menos tempo organizando.{" "}
-              <span
-                style={{
-                  background: "var(--ions-primary-light)",
-                  color: "var(--ions-primary-dark)",
-                  borderRadius: "0.35em",
-                  padding: "0.04em 0.3em",
-                  WebkitBoxDecorationBreak: "clone",
-                  boxDecorationBreak: "clone",
-                }}
-              >
-                mais tempo ensinando
-              </span>
+              Menos tempo organizando.{" "}
+              <span style={{ color: "var(--ions-primary)" }}>Mais tempo ensinando</span>
             </h2>
           </div>
 
@@ -631,7 +609,7 @@ export default function App() {
             {[
               {
                 icon: LayoutList,
-                title: "planejamento guiado",
+                title: "Planejamento guiado",
                 desc: "Crie seu plano de aula em poucos passos com uma jornada simples e organizada",
                 delay: "reveal-delay-1",
               },
@@ -643,7 +621,7 @@ export default function App() {
               },
               {
                 icon: Accessibility,
-                title: "planejamento adaptado",
+                title: "Planejamento adaptado",
                 desc: "Personalize suas aulas considerando diferentes perfis de aprendizagem e necessidades da turma",
                 delay: "reveal-delay-3",
               },
@@ -695,13 +673,13 @@ export default function App() {
                 color: "var(--ions-secondary)",
               }}
             >
-              passo a passo
+              Passo a passo
             </span>
             <h2
               className="headings-desktop-font-heading-lg-extrabold"
               style={{ color: "var(--ions-neutral-900)" }}
             >
-              como criar um plano de aula
+              Como criar um plano de aula
             </h2>
           </div>
 
@@ -816,13 +794,13 @@ export default function App() {
                   color: "var(--ions-secondary)",
                 }}
               >
-                personalização
+                Personalização
               </span>
               <h2
                 className="headings-desktop-font-heading-lg-extrabold mb-4"
                 style={{ color: "var(--ions-neutral-900)" }}
               >
-                planeje para diferentes formas de aprender
+                Planeje para diferentes formas de aprender
               </h2>
               <p
                 className="body-desktop--mobile-font-body-lg-regular mb-10"
@@ -836,17 +814,17 @@ export default function App() {
                 {[
                   {
                     icon: Users,
-                    title: "criar perfis",
+                    title: "Criar perfis",
                     desc: "Cadastre perfis personalizados para diferentes contextos de aprendizagem",
                   },
                   {
                     icon: CheckCircle2,
-                    title: "selecionar perfis",
+                    title: "Selecionar perfis",
                     desc: "Utilize um ou mais perfis durante a criação do plano",
                   },
                   {
                     icon: Brain,
-                    title: "visualizar adaptações",
+                    title: "Visualizar adaptações",
                     desc: "Consulte rapidamente as adaptações específicas para cada perfil",
                   },
                 ].map(({ icon: Icon, title, desc }) => (
@@ -923,13 +901,13 @@ export default function App() {
               className="caption-desktop--mobile-font-caption-sm-semibold px-4 py-1.5 rounded-full inline-block mb-6"
               style={{ background: "var(--ions-primary-light)", color: "var(--ions-primary-dark)" }}
             >
-              depois que o plano estiver pronto...
+              Depois que o plano estiver pronto...
             </span>
             <h2
               className="headings-desktop-font-heading-lg-extrabold"
               style={{ color: "var(--ions-neutral-900)" }}
             >
-              continue trabalhando do seu jeito
+              Continue trabalhando do seu jeito
             </h2>
           </div>
 
@@ -988,7 +966,7 @@ export default function App() {
               className="headings-desktop-font-heading-lg-extrabold"
               style={{ color: "var(--ions-neutral-900)" }}
             >
-              perguntas frequentes
+              Perguntas frequentes
             </h2>
           </div>
           <div className="space-y-3 reveal reveal-delay-1">
@@ -1027,7 +1005,7 @@ export default function App() {
             className="headings-desktop-font-heading-xl-extrabold mb-6"
             style={{ color: "var(--ions-neutral-900)" }}
           >
-            o planejamento da sua próxima aula começa em poucos cliques
+            O planejamento da sua próxima aula começa em poucos cliques
           </h2>
           <p
             className="body-desktop--mobile-font-body-lg-regular mb-10"
