@@ -21,9 +21,6 @@ import Menu from "lucide-react/dist/esm/icons/menu.js"
 import X from "lucide-react/dist/esm/icons/x.js"
 import CheckCircle2 from "lucide-react/dist/esm/icons/check-circle-2.js"
 import HelpCircle from "lucide-react/dist/esm/icons/help-circle.js"
-import Instagram from "lucide-react/dist/esm/icons/instagram.js"
-import Youtube from "lucide-react/dist/esm/icons/youtube.js"
-import Linkedin from "lucide-react/dist/esm/icons/linkedin.js"
 
 import ionicaLogo from "@/imports/image.png"
 import { BorderBeam } from "@/components/ui/border-beam"
@@ -40,10 +37,6 @@ import planoGeradoScreenshot from "@/assets/screenshots/plano-gerado-historico.p
 const APP_URL = "https://planodeaula.souionica.com.br/"
 const HELP_URL =
   "https://centraldeajuda.souionica.com.br/blog/2026/07/31/como-criar-e-gerenciar-um-plano-de-aula-com-ia/"
-const HELP_CENTER_URL = "https://centraldeajuda.souionica.com.br/"
-const IONICA_URL = "https://ola.souionica.com.br/"
-const FAQ_URL = "https://ola.souionica.com.br/faq/"
-const FTD_URL = "https://www.ftd.com.br/"
 
 // Primary call-to-action colour (iônica purple), replacing the previous orange.
 const CTA_BG = "var(--ions-secondary)"
@@ -1043,135 +1036,26 @@ export default function App() {
 
       {/* ── FOOTER ───────────────────────────────────────────────────────────── */}
       <footer
-        className="border-t pt-16 pb-8 px-6"
+        className="border-t py-8 px-6"
         style={{
           borderColor: "var(--ions-neutral-200)",
           background: "var(--ions-neutral-100)",
         }}
       >
-        <div className="max-w-7xl mx-auto">
-          <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr] mb-12">
-            {/* Brand */}
-            <div>
-              <img
-                src={ionicaLogo}
-                alt="iônica"
-                style={{ height: 30, width: "auto", objectFit: "contain" }}
-                className="mb-5"
-              />
-              <p
-                className="body-desktop--mobile-font-body-sm-regular mb-6"
-                style={{ color: "var(--ions-neutral-700)", maxWidth: 320 }}
-              >
-                A Inteligência iônica ajuda educadores a planejar aulas completas em minutos, com o apoio da
-                Inteligência Artificial e alinhamento à BNCC.
-              </p>
-              <div className="flex items-center gap-3">
-                {[
-                  { icon: Instagram, label: "Instagram", href: IONICA_URL },
-                  { icon: Youtube, label: "YouTube", href: IONICA_URL },
-                  { icon: Linkedin, label: "LinkedIn", href: IONICA_URL },
-                ].map(({ icon: Icon, label, href }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="flex items-center justify-center w-9 h-9 rounded-full border transition-all hover:shadow-md"
-                    style={{
-                      borderColor: "var(--ions-neutral-200)",
-                      background: "#fff",
-                      color: "var(--ions-secondary)",
-                    }}
-                  >
-                    <Icon size={17} />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Produto */}
-            <div>
-              <div
-                className="caption-desktop--mobile-font-caption-sm-semibold mb-4 uppercase"
-                style={{ color: "var(--ions-neutral-900)", letterSpacing: "0.06em" }}
-              >
-                Produto
-              </div>
-              <ul className="space-y-3">
-                {[
-                  { label: "Criar plano de aula", href: APP_URL },
-                  { label: "Conheça a iônica", href: IONICA_URL },
-                  { label: "Perguntas frequentes", href: FAQ_URL },
-                ].map((l) => (
-                  <li key={l.label}>
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="body-desktop--mobile-font-body-sm-regular transition-colors"
-                      style={{ color: "var(--ions-neutral-700)" }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = "var(--ions-secondary)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = "var(--ions-neutral-700)")}
-                    >
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Suporte */}
-            <div>
-              <div
-                className="caption-desktop--mobile-font-caption-sm-semibold mb-4 uppercase"
-                style={{ color: "var(--ions-neutral-900)", letterSpacing: "0.06em" }}
-              >
-                Suporte
-              </div>
-              <ul className="space-y-3">
-                {[
-                  { label: "Central de Ajuda", href: HELP_CENTER_URL },
-                  { label: "Como criar um plano com IA", href: HELP_URL },
-                  { label: "FTD Educação", href: FTD_URL },
-                ].map((l) => (
-                  <li key={l.label}>
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="body-desktop--mobile-font-body-sm-regular transition-colors"
-                      style={{ color: "var(--ions-neutral-700)" }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = "var(--ions-secondary)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = "var(--ions-neutral-700)")}
-                    >
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center">
+            <img
+              src={ionicaLogo}
+              alt="iônica"
+              style={{ height: 28, width: "auto", objectFit: "contain" }}
+            />
           </div>
-
-          {/* Bottom bar */}
-          <div
-            className="border-t pt-6 flex flex-col md:flex-row items-center justify-between gap-3"
-            style={{ borderColor: "var(--ions-neutral-200)" }}
+          <p
+            className="caption-desktop--mobile-font-caption-sm-regular"
+            style={{ color: "var(--ions-neutral-500)" }}
           >
-            <p
-              className="caption-desktop--mobile-font-caption-sm-regular"
-              style={{ color: "var(--ions-neutral-500)" }}
-            >
-              © {new Date().getFullYear()} iônica · Uma solução FTD Educação. Todos os direitos reservados.
-            </p>
-            <p
-              className="caption-desktop--mobile-font-caption-sm-regular"
-              style={{ color: "var(--ions-neutral-500)" }}
-            >
-              Inteligência Artificial pode cometer erros. Confira antes de levar para a sala de aula.
-            </p>
-          </div>
+            © {new Date().getFullYear()} iônica. Todos os direitos reservados.
+          </p>
         </div>
       </footer>
     </div>
