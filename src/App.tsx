@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 import Sparkles from "lucide-react/dist/esm/icons/sparkles.js"
 import BookOpen from "lucide-react/dist/esm/icons/book-open.js"
-import Brain from "lucide-react/dist/esm/icons/brain.js"
+import Eye from "lucide-react/dist/esm/icons/eye.js"
+import AlertCircle from "lucide-react/dist/esm/icons/alert-circle.js"
 import Users from "lucide-react/dist/esm/icons/users.js"
 import FileDown from "lucide-react/dist/esm/icons/file-down.js"
 import LayoutList from "lucide-react/dist/esm/icons/layout-list.js"
@@ -79,6 +80,7 @@ function ScreenshotCard({
   height,
   maxWidth,
   eager = false,
+  radius = 12,
 }: {
   src: string
   alt: string
@@ -86,11 +88,12 @@ function ScreenshotCard({
   height: number
   maxWidth?: number
   eager?: boolean
+  radius?: number
 }) {
   return (
     <div
-      className="relative w-full overflow-hidden rounded-[12px] mx-auto"
-      style={{ boxShadow: "0 24px 64px rgba(0,0,0,0.14)", maxWidth: maxWidth ?? "100%" }}
+      className="relative w-full overflow-hidden mx-auto"
+      style={{ boxShadow: "0 24px 64px rgba(0,0,0,0.14)", maxWidth: maxWidth ?? "100%", borderRadius: radius }}
     >
       <img
         src={src}
@@ -99,7 +102,8 @@ function ScreenshotCard({
         height={height}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
-        className="block h-auto w-full rounded-[12px]"
+        className="block h-auto w-full"
+        style={{ borderRadius: radius }}
       />
       <BorderBeam
         size={250}
@@ -424,7 +428,7 @@ export default function App() {
       a: "Sim. Atualmente, cada professor(a) pode gerar até 20 planos por dia. Caso você esteja próximo do limite, eu te avisarei.",
     },
     {
-      q: "O plano de aula será conectado aos materiais da FTD?",
+      q: "O plano será conectado aos materiais da FTD?",
       a: "Não. Nesta primeira versão, os planos de aula são gerados a partir das informações fornecidas por você e dos recursos da Inteligência iônica, sem integração direta com os materiais didáticos da FTD.",
     },
   ]
@@ -507,7 +511,7 @@ export default function App() {
               {/* Feature tags */}
               <div className="flex flex-wrap gap-3 reveal reveal-delay-4">
                 {[
-                  { icon: Brain, label: "IA" },
+                  { icon: Sparkles, label: "IA" },
                   { icon: BookOpen, label: "BNCC" },
                   { icon: Users, label: "Perfis de aprendizagem" },
                   { icon: FileDown, label: "Baixe em .PDF e .DOCX" },
@@ -577,6 +581,15 @@ export default function App() {
             </div>
           </div>
         </div>
+        {/* Indicador de scroll */}
+        <a
+          href="#beneficios"
+          aria-label="Rolar para ver mais"
+          className="hidden md:flex absolute left-1/2 -translate-x-1/2 bottom-6 z-10 items-center justify-center w-10 h-10"
+          style={{ color: "var(--ions-secondary)" }}
+        >
+          <ChevronDown className="hero-scroll-hint" size={28} strokeWidth={2.5} />
+        </a>
       </section>
 
       {/* ── BENEFITS ──────────────────────────────────────────────────────────── */}
@@ -761,6 +774,7 @@ export default function App() {
                 alt={`Tela do passo ${activeStep} — ${steps[activeStep - 1].label}`}
                 width={stepShots[activeStep - 1].w}
                 height={stepShots[activeStep - 1].h}
+                radius={16}
                 eager
               />
             </div>
@@ -810,7 +824,7 @@ export default function App() {
                     desc: "Utilize um ou mais perfis durante a criação do plano",
                   },
                   {
-                    icon: Brain,
+                    icon: Eye,
                     title: "Visualizar adaptações",
                     desc: "Consulte rapidamente as adaptações específicas para cada perfil",
                   },
@@ -844,18 +858,18 @@ export default function App() {
                 ))}
               </div>
 
-              {/* Note */}
+              {/* Aviso importante */}
               <div
-                className="flex gap-3 p-4 rounded-2xl border"
+                className="flex gap-3 p-4 rounded-[12px]"
                 style={{
-                  background: "var(--ions-primary-light)",
-                  borderColor: "var(--ions-primary)",
+                  background: "var(--ions-neutral-100)",
+                  borderLeft: "4px solid var(--ions-secondary)",
                 }}
               >
-                <Sparkles size={18} style={{ color: "var(--ions-primary)", flexShrink: 0, marginTop: 2 }} />
+                <AlertCircle size={20} style={{ color: "var(--ions-secondary)", flexShrink: 0, marginTop: 1 }} />
                 <p
                   className="body-desktop--mobile-font-body-sm-regular"
-                  style={{ color: "var(--ions-primary-dark)" }}
+                  style={{ color: "var(--ions-neutral-900)" }}
                 >
                   A adaptação é opcional. Caso ela seja ativada durante a criação do plano, será necessário selecionar
                   pelo menos um Perfil de aprendizagem para continuar
@@ -871,6 +885,7 @@ export default function App() {
                 width={693}
                 height={767}
                 maxWidth={693}
+                radius={16}
               />
             </div>
           </div>
@@ -939,6 +954,7 @@ export default function App() {
                 alt="Plano de aula gerado, tela de histórico"
                 width={672}
                 height={589}
+                radius={16}
               />
             </div>
           </div>
