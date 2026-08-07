@@ -89,7 +89,7 @@ function ScreenshotCard({
 }) {
   return (
     <div
-      className="relative w-full overflow-hidden rounded-[8px] mx-auto"
+      className="relative w-full overflow-hidden rounded-[12px] mx-auto"
       style={{ boxShadow: "0 24px 64px rgba(0,0,0,0.14)", maxWidth: maxWidth ?? "100%" }}
     >
       <img
@@ -99,7 +99,7 @@ function ScreenshotCard({
         height={height}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
-        className="block h-auto w-full rounded-[8px]"
+        className="block h-auto w-full rounded-[12px]"
       />
       <BorderBeam
         size={250}
@@ -536,8 +536,8 @@ export default function App() {
                 <ScreenshotCard
                   src={heroCardScreenshot}
                   alt="Card Criar plano de aula — crie planos personalizados por ano, tema, componente e perfil"
-                  width={376}
-                  height={136}
+                  width={1544}
+                  height={584}
                   eager
                 />
                 {/* Floating badges */}
@@ -947,7 +947,7 @@ export default function App() {
 
       {/* ── FAQ ──────────────────────────────────────────────────────────────── */}
       <section id="faq" className="py-24 px-6" style={{ background: "var(--ions-neutral-100)" }}>
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16 reveal">
             <h2
               className="headings-desktop-font-heading-lg-extrabold"
@@ -956,35 +956,26 @@ export default function App() {
               Perguntas frequentes
             </h2>
           </div>
-          <div className="space-y-3 reveal reveal-delay-1">
+          <div className="grid md:grid-cols-2 gap-3 items-start reveal reveal-delay-1">
             {faqItems.map((item) => (
               <FaqItem key={item.q} question={item.q} answer={item.a} />
             ))}
           </div>
-          <div className="text-center mt-12 reveal reveal-delay-2">
-            <p
-              className="body-desktop--mobile-font-body-lg-regular mb-6"
-              style={{ color: "var(--ions-neutral-700)" }}
-            >
-              Ainda tem dúvidas sobre o Plano de aula? Confira o artigo completo na nossa Central de
-              ajuda e descubra como aproveitar todos os recursos da ferramenta.
-            </p>
+          <p
+            className="caption-desktop--mobile-font-caption-sm-regular text-center mt-12 reveal reveal-delay-2"
+            style={{ color: "var(--ions-neutral-700)" }}
+          >
+            Ainda tem dúvidas sobre o Plano de aula? Consulte o artigo{" "}
             <a
               href={HELP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[8px] font-semibold text-base transition-all hover:opacity-90 hover:shadow-xl"
-              style={{
-                background: CTA_BG,
-                color: "#fff",
-                fontFamily: '"Plus Jakarta Sans", sans-serif',
-                boxShadow: CTA_SHADOW,
-              }}
+              style={{ color: "var(--ions-secondary)", fontWeight: 600 }}
             >
               Como criar e gerenciar um Plano de Aula com IA
-              <ArrowRight size={18} />
-            </a>
-          </div>
+            </a>{" "}
+            na minha Central de ajuda e descubra como aproveitar todos os recursos da ferramenta.
+          </p>
         </div>
       </section>
 
