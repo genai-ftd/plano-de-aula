@@ -185,7 +185,7 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
         }}
       >
         <span
-          className="body-desktop--mobile-font-body-lg-semibold pr-4"
+          className="body-desktop--mobile-font-body-lg-medium pr-4"
           style={{ color: "var(--ions-neutral-900)" }}
         >
           {question}
@@ -455,11 +455,11 @@ export default function App() {
             {/* Left */}
             <div>
               <h1
-                className="headings-desktop-font-heading-xxl-extrabold mb-6 reveal reveal-delay-1"
+                className="headings-desktop-font-heading-xxl-regular mb-6 reveal reveal-delay-1"
                 style={{ color: "#fff", lineHeight: 1.15, textShadow: "0 2px 18px rgba(0,0,0,0.18)" }}
               >
                 Planeje aulas completas em minutos com a{" "}
-                <span style={{ color: "#FFE1B0" }}>inteligência iônica</span>
+                <span style={{ color: "#FFE1B0", fontWeight: 600 }}>inteligência iônica</span>
               </h1>
 
               <p
@@ -548,7 +548,7 @@ export default function App() {
                 >
                   <Sparkles size={16} style={{ color: "var(--ions-secondary)" }} />
                   <span
-                    className="caption-desktop--mobile-font-caption-sm-semibold"
+                    className="caption-desktop--mobile-font-caption-sm-medium"
                     style={{ color: "var(--ions-secondary)" }}
                   >
                     IA integrada
@@ -564,7 +564,7 @@ export default function App() {
                 >
                   <CheckCircle2 size={16} style={{ color: "var(--ions-primary)" }} />
                   <span
-                    className="caption-desktop--mobile-font-caption-sm-semibold"
+                    className="caption-desktop--mobile-font-caption-sm-medium"
                     style={{ color: "var(--ions-neutral-900)" }}
                   >
                     Alinhado à BNCC
@@ -590,11 +590,11 @@ export default function App() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 reveal">
             <h2
-              className="headings-desktop-font-heading-lg-extrabold mb-4"
+              className="headings-desktop-font-heading-lg-regular mb-4"
               style={{ color: "var(--ions-neutral-900)" }}
             >
               Menos tempo organizando.{" "}
-              <span style={{ color: "var(--ions-primary)" }}>Mais tempo ensinando</span>
+              <span style={{ color: "var(--ions-primary)", fontWeight: 600 }}>Mais tempo ensinando</span>
             </h2>
           </div>
 
@@ -634,7 +634,7 @@ export default function App() {
                   <Icon size={24} style={{ color: "var(--ions-primary)" }} strokeWidth={1.5} />
                 </div>
                 <h3
-                  className="headings-desktop-font-heading-sm-semibold mb-3"
+                  className="headings-desktop-font-heading-sm-medium mb-3"
                   style={{ color: "var(--ions-neutral-900)" }}
                 >
                   {title}
@@ -660,7 +660,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 reveal">
             <span
-              className="caption-desktop--mobile-font-caption-sm-semibold px-4 py-1.5 rounded-full inline-block mb-4"
+              className="caption-desktop--mobile-font-caption-sm-medium px-4 py-1.5 rounded-full inline-block mb-4"
               style={{
                 background: "var(--ions-secondary-light)",
                 color: "var(--ions-secondary)",
@@ -669,7 +669,7 @@ export default function App() {
               Passo a passo
             </span>
             <h2
-              className="headings-desktop-font-heading-lg-extrabold"
+              className="headings-desktop-font-heading-lg-regular"
               style={{ color: "var(--ions-neutral-900)" }}
             >
               Como criar um plano de aula
@@ -704,7 +704,7 @@ export default function App() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="reveal reveal-delay-1">
               <div
-                className="w-10 h-10 rounded-full flex items-center justify-center mb-6 font-bold text-lg"
+                className="w-10 h-10 rounded-full flex items-center justify-center mb-6 font-semibold text-lg"
                 style={{
                   background: CTA_BG,
                   color: "#fff",
@@ -714,7 +714,7 @@ export default function App() {
                 {activeStep}
               </div>
               <h3
-                className="headings-desktop-font-heading-md-semibold mb-4"
+                className="headings-desktop-font-heading-md-medium mb-4"
                 style={{ color: "var(--ions-neutral-900)" }}
               >
                 {steps[activeStep - 1].label}
@@ -782,7 +782,7 @@ export default function App() {
             {/* Left */}
             <div className="reveal">
               <span
-                className="caption-desktop--mobile-font-caption-sm-semibold px-4 py-1.5 rounded-full inline-block mb-6"
+                className="caption-desktop--mobile-font-caption-sm-medium px-4 py-1.5 rounded-full inline-block mb-6"
                 style={{
                   background: "var(--ions-secondary-light)",
                   color: "var(--ions-secondary)",
@@ -791,7 +791,7 @@ export default function App() {
                 Inclusão e Adaptação
               </span>
               <h2
-                className="headings-desktop-font-heading-lg-extrabold mb-4"
+                className="headings-desktop-font-heading-lg-regular mb-4"
                 style={{ color: "var(--ions-neutral-900)" }}
               >
                 Planeje para diferentes formas de aprender
@@ -835,7 +835,7 @@ export default function App() {
                     </div>
                     <div>
                       <div
-                        className="body-desktop--mobile-font-body-lg-semibold mb-1"
+                        className="body-desktop--mobile-font-body-lg-medium mb-1"
                         style={{ color: "var(--ions-neutral-900)" }}
                       >
                         {title}
@@ -893,13 +893,13 @@ export default function App() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-4 reveal">
             <span
-              className="caption-desktop--mobile-font-caption-sm-semibold px-4 py-1.5 rounded-full inline-block mb-6"
+              className="caption-desktop--mobile-font-caption-sm-medium px-4 py-1.5 rounded-full inline-block mb-6"
               style={{ background: "var(--ions-primary-light)", color: "var(--ions-primary-dark)" }}
             >
               Depois que o plano estiver pronto...
             </span>
             <h2
-              className="headings-desktop-font-heading-lg-extrabold"
+              className="headings-desktop-font-heading-lg-regular"
               style={{ color: "var(--ions-neutral-900)" }}
             >
               Continue trabalhando do seu jeito
@@ -925,7 +925,7 @@ export default function App() {
                     <Icon size={18} style={{ color: "var(--ions-primary)" }} strokeWidth={1.5} />
                   </div>
                   <div
-                    className="body-desktop--mobile-font-body-lg-semibold mb-1"
+                    className="body-desktop--mobile-font-body-lg-medium mb-1"
                     style={{ color: "var(--ions-neutral-900)" }}
                   >
                     {title}
@@ -959,7 +959,7 @@ export default function App() {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16 reveal">
             <h2
-              className="headings-desktop-font-heading-lg-extrabold"
+              className="headings-desktop-font-heading-lg-regular"
               style={{ color: "var(--ions-neutral-900)" }}
             >
               Perguntas frequentes
@@ -1005,7 +1005,7 @@ export default function App() {
             />
           </div>
           <h2
-            className="headings-desktop-font-heading-xl-extrabold mb-6"
+            className="headings-desktop-font-heading-xl-regular mb-6"
             style={{ color: "var(--ions-neutral-900)" }}
           >
             O planejamento da sua próxima aula começa em poucos cliques
