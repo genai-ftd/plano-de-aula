@@ -184,6 +184,17 @@ body {
   .hero-badge-float, .hero-badge-float-2 { animation: none; }
 }
 
+/* Seta indicando scroll abaixo da hero */
+@keyframes scrollHint {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(7px); opacity: 1; }
+}
+.hero-scroll-hint { animation: scrollHint 1.6s ease-in-out infinite; will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-hint { animation: none; }
+}
+
 /* FAQ accordion */
 .faq-content {
   display: grid;
