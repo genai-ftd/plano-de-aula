@@ -7,7 +7,7 @@ import Users from "lucide-react/dist/esm/icons/users.js"
 import FileDown from "lucide-react/dist/esm/icons/file-down.js"
 import LayoutList from "lucide-react/dist/esm/icons/layout-list.js"
 import Wand2 from "lucide-react/dist/esm/icons/wand-2.js"
-import Accessibility from "lucide-react/dist/esm/icons/accessibility.js"
+import Puzzle from "lucide-react/dist/esm/icons/puzzle.js"
 import ChevronDown from "lucide-react/dist/esm/icons/chevron-down.js"
 import ChevronRight from "lucide-react/dist/esm/icons/chevron-right.js"
 import Pencil from "lucide-react/dist/esm/icons/pencil.js"
@@ -613,7 +613,7 @@ export default function App() {
                 delay: "reveal-delay-2",
               },
               {
-                icon: Accessibility,
+                icon: Puzzle,
                 title: "Planejamento adaptado",
                 desc: "Personalize suas aulas considerando diferentes perfis de aprendizagem e necessidades da turma",
                 delay: "reveal-delay-3",
@@ -992,10 +992,17 @@ export default function App() {
       <section className="py-32 px-6 text-center" style={{ background: "var(--ions-neutral-50)" }}>
         <div className="max-w-3xl mx-auto reveal">
           <div
-            className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-8"
+            className="relative overflow-hidden w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-8"
             style={{ background: "var(--ions-primary-light)" }}
           >
             <Sparkles size={32} style={{ color: "var(--ions-primary)" }} />
+            <BorderBeam
+              size={64}
+              duration={6}
+              borderWidth={2}
+              colorFrom="var(--ions-primary)"
+              colorTo="var(--ions-secondary)"
+            />
           </div>
           <h2
             className="headings-desktop-font-heading-xl-extrabold mb-6"
@@ -1016,10 +1023,10 @@ export default function App() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-10 py-4 rounded-[8px] font-semibold text-lg transition-all hover:opacity-90 hover:shadow-2xl mb-6"
             style={{
-              background: CTA_BG,
+              background: "linear-gradient(100deg, #4E008E 0%, #D133C9 50%, #FF7500 100%)",
               color: "#fff",
               fontFamily: '"Plus Jakarta Sans", sans-serif',
-              boxShadow: "0 12px 32px rgba(78,0,142,0.30)",
+              boxShadow: "0 12px 32px rgba(120,20,120,0.32)",
             }}
           >
             Criar meu primeiro plano
@@ -1054,7 +1061,7 @@ export default function App() {
             className="caption-desktop--mobile-font-caption-sm-regular"
             style={{ color: "var(--ions-neutral-500)" }}
           >
-            © {new Date().getFullYear()} iônica. Todos os direitos reservados.
+            © {new Date().getFullYear()} | Feito com ❤︎ por FTD Educação | Todos os direitos reservados
           </p>
         </div>
       </footer>
