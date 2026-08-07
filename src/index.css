@@ -55,14 +55,6 @@
   --ions-radius-lg: 16px;
   --ions-radius-xl: 24px;
   --ions-radius-pill: 9999px;
-
-  /* shadcn tokens (mapeados para a paleta iônica) usados pelo FAQ chat accordion */
-  --primary: #4E008E;
-  --primary-foreground: #ffffff;
-  --muted: #ffffff;
-  --muted-foreground: #6e6576;
-  --secondary: #f4e8fe;
-  --secondary-foreground: #4E008E;
 }
 
 html {
