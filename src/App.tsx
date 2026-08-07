@@ -7,7 +7,6 @@ import FileDown from "lucide-react/dist/esm/icons/file-down.js"
 import LayoutList from "lucide-react/dist/esm/icons/layout-list.js"
 import Wand2 from "lucide-react/dist/esm/icons/wand-2.js"
 import Accessibility from "lucide-react/dist/esm/icons/accessibility.js"
-import ChevronDown from "lucide-react/dist/esm/icons/chevron-down.js"
 import ChevronRight from "lucide-react/dist/esm/icons/chevron-right.js"
 import Pencil from "lucide-react/dist/esm/icons/pencil.js"
 import Save from "lucide-react/dist/esm/icons/save.js"
@@ -26,6 +25,7 @@ import Linkedin from "lucide-react/dist/esm/icons/linkedin.js"
 
 import ionicaLogo from "@/imports/image.png"
 import { BorderBeam } from "@/components/ui/border-beam"
+import { FaqAccordion } from "@/components/ui/faq-chat-accordion"
 import heroCardScreenshot from "@/assets/screenshots/hero-card.png"
 import passo1Screenshot from "@/assets/screenshots/passo-1-preparar.png"
 import passo2Screenshot from "@/assets/screenshots/passo-2-definir.png"
@@ -46,7 +46,7 @@ const FTD_URL = "https://www.ftd.com.br/"
 
 // Primary call-to-action colour (iônica purple), replacing the previous orange.
 const CTA_BG = "var(--ions-secondary)"
-const CTA_SHADOW = "0 8px 24px rgba(134,0,244,0.28)"
+const CTA_SHADOW = "0 8px 24px rgba(78,0,142,0.28)"
 
 // ─── Scroll reveal hook ───────────────────────────────────────────────────────
 function useScrollReveal() {
@@ -171,66 +171,14 @@ function HeroMeshGradient() {
   )
 }
 
-// ─── FAQ Item ─────────────────────────────────────────────────────────────────
-function FaqItem({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div
-      className="border rounded-2xl overflow-hidden transition-all"
-      style={{ borderColor: "var(--ions-neutral-200)" }}
-    >
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-5 text-left transition-colors"
-        style={{
-          background: open ? "var(--ions-neutral-100)" : "#fff",
-          fontFamily: '"Plus Jakarta Sans", sans-serif',
-        }}
-      >
-        <span
-          className="body-desktop--mobile-font-body-lg-semibold pr-4"
-          style={{ color: "var(--ions-neutral-900)" }}
-        >
-          {question}
-        </span>
-        <ChevronDown
-          size={20}
-          className="flex-shrink-0 transition-transform duration-300"
-          style={{
-            color: "var(--ions-neutral-700)",
-            transform: open ? "rotate(180deg)" : "rotate(0deg)",
-          }}
-        />
-      </button>
-      <div className={`faq-content ${open ? "open" : ""}`}>
-        <div>
-          <p
-            className="body-desktop--mobile-font-body-lg-regular px-6 py-5 border-t"
-            style={{ borderColor: "var(--ions-neutral-200)", color: "var(--ions-neutral-700)" }}
-          >
-            {answer}
-          </p>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 // ─── Navbar ───────────────────────────────────────────────────────────────────
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener("scroll", onScroll)
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
 
   const navItems = [
     { label: "Benefícios", href: "#beneficios" },
     { label: "Como funciona", href: "#como-funciona" },
-    { label: "Perfis", href: "#perfis" },
+    { label: "Inclusão e Adaptação", href: "#perfis" },
     { label: "FAQ", href: "#faq" },
   ]
 
@@ -238,13 +186,11 @@ function Navbar() {
     <nav
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
-        // Scrolled: solid glass bar. At the top: a soft white scrim that fades
-        // downward so the logo and nav links stay legible over the gradient.
-        background: scrolled
-          ? "rgba(255,252,255,0.92)"
-          : "linear-gradient(to bottom, rgba(255,252,255,0.85), rgba(255,252,255,0.55) 55%, rgba(255,252,255,0))",
-        backdropFilter: scrolled ? "blur(16px)" : "blur(4px)",
-        borderBottom: scrolled ? `1px solid var(--ions-neutral-200)` : "1px solid transparent",
+        // Barra de vidro sólida sempre visível (mesmo estado que o header
+        // assumia ao rolar), com leve transparência e blur.
+        background: "rgba(255,252,255,0.92)",
+        backdropFilter: "blur(16px)",
+        borderBottom: "1px solid var(--ions-neutral-200)",
       }}
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -281,7 +227,7 @@ function Navbar() {
             rel="noopener noreferrer"
             aria-label="Central de Ajuda: como criar um plano de aula"
             title="Como criar um plano de aula (Central de Ajuda)"
-            className="flex items-center justify-center w-10 h-10 rounded-full border transition-all hover:shadow-md"
+            className="flex items-center justify-center w-10 h-10 rounded-[8px] border transition-all hover:shadow-md"
             style={{
               borderColor: "var(--ions-neutral-200)",
               background: "#fff",
@@ -294,7 +240,7 @@ function Navbar() {
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-all hover:opacity-90 hover:shadow-lg"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-[8px] font-semibold text-sm transition-all hover:opacity-90 hover:shadow-lg"
             style={{
               background: CTA_BG,
               color: "#fff",
@@ -348,7 +294,7 @@ function Navbar() {
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="block text-center px-5 py-2.5 rounded-full font-semibold text-sm"
+            className="block text-center px-5 py-2.5 rounded-[8px] font-semibold text-sm"
             style={{
               background: CTA_BG,
               color: "#fff",
@@ -405,40 +351,66 @@ export default function App() {
 
   const faqItems = [
     {
-      q: "Como acesso o Plano de aula?",
-      a: "Na página inicial da iônica, vá em Inteligência iônica e selecione Criar plano de aula. A ferramenta será aberta em uma nova aba para você começar o planejamento.",
+      id: 1,
+      icon: "📚",
+      iconPosition: "right" as const,
+      question: "Como acesso o Plano de aula?",
+      answer:
+        "Na página inicial da iônica, vá em Inteligência iônica e selecione Criar plano de aula. A ferramenta será aberta em uma nova aba para você começar o planejamento.",
     },
     {
-      q: "Quais informações preciso preencher?",
-      a: "Informe o ano ou série, o componente curricular, a quantidade de aulas, duração e o tema da aula. Se desejar, você também pode adicionar habilidades da BNCC e recursos para personalizar e adaptar o plano.",
+      id: 2,
+      question: "Quais informações preciso preencher?",
+      answer:
+        "Informe o ano ou série, o componente curricular, a quantidade de aulas, duração e o tema da aula. Se desejar, você também pode adicionar habilidades da BNCC e recursos para personalizar e adaptar o plano.",
     },
     {
-      q: "Os Perfis de aprendizagem são obrigatórios?",
-      a: "Não. Eles são opcionais. Porém se você optar por adaptar o plano, será necessário adicionar pelo menos um perfil para continuar.",
+      id: 3,
+      icon: "🎓",
+      iconPosition: "left" as const,
+      question: "Os Perfis de aprendizagem são obrigatórios?",
+      answer:
+        "Não. Eles são opcionais. Porém se você optar por adaptar o plano, será necessário adicionar pelo menos um perfil para continuar.",
     },
     {
-      q: "Posso editar o plano depois que ele for criado?",
-      a: "Sim. Você pode revisar, ajustar e complementar o plano diretamente na tela antes de salvar ou exportar.",
+      id: 4,
+      question: "Posso editar o plano depois que ele for criado?",
+      answer:
+        "Sim. Você pode revisar, ajustar e complementar o plano diretamente na tela antes de salvar ou exportar.",
     },
     {
-      q: "Onde ficam os planos criados?",
-      a: "Todos os planos gerados ficam disponíveis no Histórico. Os planos favoritados podem ser encontrados na aba Salvos.",
+      id: 5,
+      question: "Onde ficam os planos criados?",
+      answer:
+        "Todos os planos gerados ficam disponíveis no Histórico. Os planos favoritados podem ser encontrados na aba Salvos.",
     },
     {
-      q: "Posso criar diferentes versões do mesmo plano?",
-      a: "Sim. Use a opção Gerar novamente para criar uma nova versão do plano ou Duplicar para fazer uma cópia editável de um plano já salvo.",
+      id: 6,
+      icon: "✏️",
+      iconPosition: "right" as const,
+      question: "Posso criar diferentes versões do mesmo plano?",
+      answer:
+        "Sim. Use a opção Gerar novamente para criar uma nova versão do plano ou Duplicar para fazer uma cópia editável de um plano já salvo.",
     },
     {
-      q: "Posso exportar o plano?",
-      a: "Sim. Você pode exportar seus planos em PDF ou DOCX para imprimir, editar ou compartilhar quando quiser.",
+      id: 7,
+      question: "Posso exportar o plano?",
+      answer:
+        "Sim. Você pode exportar seus planos em PDF ou DOCX para imprimir, editar ou compartilhar quando quiser.",
     },
     {
-      q: "Existe algum limite para gerar planos de aula?",
-      a: "Sim. Atualmente, cada professor(a) pode gerar até 20 planos por dia. Caso você esteja próximo do limite, eu te avisarei.",
+      id: 8,
+      question: "Existe algum limite para gerar planos de aula?",
+      answer:
+        "Sim. Atualmente, cada professor(a) pode gerar até 20 planos por dia. Caso você esteja próximo do limite, eu te avisarei.",
     },
     {
-      q: "O plano de aula será conectado aos materiais da FTD?",
-      a: "Não. Nesta primeira versão, os planos de aula são gerados a partir das informações fornecidas por você e dos recursos da Inteligência iônica, sem integração direta com os materiais didáticos da FTD.",
+      id: 9,
+      icon: "📝",
+      iconPosition: "left" as const,
+      question: "O plano de aula será conectado aos materiais da FTD?",
+      answer:
+        "Não. Nesta primeira versão, os planos de aula são gerados a partir das informações fornecidas por você e dos recursos da Inteligência iônica, sem integração direta com os materiais didáticos da FTD.",
     },
   ]
 
@@ -491,7 +463,7 @@ export default function App() {
                   href={APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-base transition-all hover:opacity-90 hover:shadow-xl"
+                  className="flex items-center gap-2 px-7 py-3.5 rounded-[8px] font-semibold text-base transition-all hover:opacity-90 hover:shadow-xl"
                   style={{
                     background: CTA_BG,
                     color: "#fff",
@@ -504,7 +476,7 @@ export default function App() {
                 </a>
                 <a
                   href="#como-funciona"
-                  className="flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-base transition-all hover:shadow-md"
+                  className="flex items-center gap-2 px-7 py-3.5 rounded-[8px] font-semibold text-base transition-all hover:shadow-md"
                   style={{
                     color: "var(--ions-secondary)",
                     background: "#fff",
@@ -555,7 +527,7 @@ export default function App() {
                 />
                 {/* Floating badges */}
                 <div
-                  className="absolute -top-4 -right-4 flex items-center gap-2 px-4 py-2 rounded-2xl shadow-lg border"
+                  className="hero-badge-float absolute -top-4 -right-4 flex items-center gap-2 px-4 py-2 rounded-2xl shadow-lg border"
                   style={{
                     background: "#fff",
                     borderColor: "var(--ions-neutral-200)",
@@ -571,7 +543,7 @@ export default function App() {
                   </span>
                 </div>
                 <div
-                  className="absolute -bottom-4 -left-4 flex items-center gap-2 px-4 py-2 rounded-2xl shadow-lg border"
+                  className="hero-badge-float-2 absolute -bottom-4 -left-4 flex items-center gap-2 px-4 py-2 rounded-2xl shadow-lg border"
                   style={{
                     background: "#fff",
                     borderColor: "var(--ions-neutral-200)",
@@ -753,7 +725,7 @@ export default function App() {
                   href={APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-base transition-all hover:opacity-90 hover:shadow-xl"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[8px] font-semibold text-base transition-all hover:opacity-90 hover:shadow-xl"
                   style={{
                     background: CTA_BG,
                     color: "#fff",
@@ -794,7 +766,7 @@ export default function App() {
                   color: "var(--ions-secondary)",
                 }}
               >
-                Personalização
+                Inclusão e Adaptação
               </span>
               <h2
                 className="headings-desktop-font-heading-lg-extrabold mb-4"
@@ -969,11 +941,13 @@ export default function App() {
               Perguntas frequentes
             </h2>
           </div>
-          <div className="space-y-3 reveal reveal-delay-1">
-            {faqItems.map((item) => (
-              <FaqItem key={item.q} question={item.q} answer={item.a} />
-            ))}
-          </div>
+          <FaqAccordion
+            data={faqItems}
+            timestamp=""
+            className="reveal reveal-delay-1"
+            answerClassName="max-w-xl body-desktop--mobile-font-body-sm-regular"
+            questionClassName="body-desktop--mobile-font-body-lg-semibold"
+          />
           <p
             className="body-desktop--mobile-font-body-lg-regular text-center mt-10 reveal reveal-delay-2"
             style={{ color: "var(--ions-neutral-700)" }}
@@ -1018,12 +992,12 @@ export default function App() {
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-10 py-4 rounded-full font-semibold text-lg transition-all hover:opacity-90 hover:shadow-2xl mb-6"
+            className="inline-flex items-center gap-2 px-10 py-4 rounded-[8px] font-semibold text-lg transition-all hover:opacity-90 hover:shadow-2xl mb-6"
             style={{
               background: CTA_BG,
               color: "#fff",
               fontFamily: '"Plus Jakarta Sans", sans-serif',
-              boxShadow: "0 12px 32px rgba(134,0,244,0.30)",
+              boxShadow: "0 12px 32px rgba(78,0,142,0.30)",
             }}
           >
             Criar meu primeiro plano
