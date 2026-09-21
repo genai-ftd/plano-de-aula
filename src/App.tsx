@@ -42,6 +42,24 @@ const HELP_URL =
 const CTA_BG = "var(--ions-secondary)"
 const CTA_SHADOW = "0 8px 24px rgba(78,0,142,0.28)"
 
+// ─── Analytics (GA4) ───────────────────────────────────────────────────────────
+// The GA4 gtag script is injected at build time by the Figma site plugin when a
+// Measurement ID is set in .figma/make/site.json (see vite.config.ts). These
+// helpers fire custom events on top of the automatic pageview so we can measure
+// engagement and conversion. They are safe no-ops when gtag is not present
+// (e.g. local dev without an ID, or an ad-blocker).
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void
+  }
+}
+
+function trackEvent(name: string, params: Record<string, string | number | boolean> = {}) {
+  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    window.gtag("event", name, params)
+  }
+}
+
 // ─── Scroll reveal hook ───────────────────────────────────────────────────────
 function useScrollReveal() {
   useEffect(() => {
@@ -177,7 +195,11 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
       style={{ borderColor: "var(--ions-neutral-200)" }}
     >
       <button
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          const next = !open
+          setOpen(next)
+          if (next) trackEvent("faq_open", { question })
+        }}
         className="w-full flex items-center justify-between px-6 py-5 text-left transition-colors"
         style={{
           background: open ? "var(--ions-neutral-100)" : "#fff",
@@ -251,6 +273,7 @@ function Navbar() {
             <a
               key={item.label}
               href={item.href}
+              onClick={() => trackEvent("nav_click", { target: item.label, location: "navbar" })}
               className="body-desktop--mobile-font-body-sm-regular transition-colors"
               style={{ color: "var(--ions-neutral-700)" }}
               onMouseEnter={(e) => (e.currentTarget.style.color = "var(--ions-neutral-900)")}
@@ -267,6 +290,7 @@ function Navbar() {
             href={HELP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent("help_click", { location: "navbar" })}
             aria-label="Central de Ajuda: como criar um plano de aula"
             title="Como criar um plano de aula (Central de Ajuda)"
             className="flex items-center justify-center w-10 h-10 transition-opacity hover:opacity-70"
@@ -278,6 +302,7 @@ function Navbar() {
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent("cta_click", { cta_location: "navbar", cta_label: "Começar agora", destination: APP_URL })}
             className="flex items-center gap-2 px-5 py-2.5 rounded-[8px] font-semibold text-sm transition-all hover:opacity-90 hover:shadow-lg"
             style={{
               background: CTA_BG,
@@ -310,7 +335,10 @@ function Navbar() {
             <a
               key={item.label}
               href={item.href}
-              onClick={() => setMobileOpen(false)}
+              onClick={() => {
+                trackEvent("nav_click", { target: item.label, location: "mobile_menu" })
+                setMobileOpen(false)
+              }}
               className="block body-desktop--mobile-font-body-lg-regular"
               style={{ color: "var(--ions-neutral-700)" }}
             >
@@ -321,7 +349,10 @@ function Navbar() {
             href={HELP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => setMobileOpen(false)}
+            onClick={() => {
+              trackEvent("help_click", { location: "mobile_menu" })
+              setMobileOpen(false)
+            }}
             className="flex items-center gap-2 body-desktop--mobile-font-body-lg-regular"
             style={{ color: "var(--ions-secondary)" }}
           >
@@ -332,6 +363,7 @@ function Navbar() {
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent("cta_click", { cta_location: "mobile_menu", cta_label: "Começar agora", destination: APP_URL })}
             className="block text-center px-5 py-2.5 rounded-[8px] font-semibold text-sm"
             style={{
               background: CTA_BG,
@@ -475,6 +507,7 @@ export default function App() {
                   href={APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("cta_click", { cta_location: "hero", cta_label: "Criar plano de aula", destination: APP_URL })}
                   className="flex items-center gap-2 px-7 py-3.5 rounded-[8px] font-semibold text-base transition-all hover:opacity-90 hover:shadow-xl"
                   style={{
                     background: CTA_BG,
@@ -488,6 +521,7 @@ export default function App() {
                 </a>
                 <a
                   href="#como-funciona"
+                  onClick={() => trackEvent("cta_click", { cta_location: "hero", cta_label: "Saber como funciona", cta_type: "secondary" })}
                   className="flex items-center gap-2 px-7 py-3.5 rounded-[8px] font-semibold text-base transition-all hover:shadow-md"
                   style={{
                     color: "var(--ions-secondary)",
@@ -685,7 +719,10 @@ export default function App() {
               {steps.map((s) => (
                 <button
                   key={s.n}
-                  onClick={() => setActiveStep(s.n)}
+                  onClick={() => {
+                    setActiveStep(s.n)
+                    trackEvent("step_view", { step_number: s.n, step_label: s.label, source: "tab" })
+                  }}
                   className="px-8 py-3 font-semibold text-sm transition-all"
                   style={{
                     background: activeStep === s.n ? CTA_BG : "transparent",
@@ -731,7 +768,10 @@ export default function App() {
                 {steps.map((s) => (
                   <button
                     key={s.n}
-                    onClick={() => setActiveStep(s.n)}
+                    onClick={() => {
+                      setActiveStep(s.n)
+                      trackEvent("step_view", { step_number: s.n, step_label: s.label, source: "progress" })
+                    }}
                     className="h-1.5 rounded-full transition-all"
                     style={{
                       width: activeStep === s.n ? 32 : 12,
@@ -746,6 +786,7 @@ export default function App() {
                   href={APP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("cta_click", { cta_location: "step_3", cta_label: "Criar plano de aula", destination: APP_URL })}
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[8px] font-semibold text-base transition-all hover:opacity-90 hover:shadow-xl"
                   style={{
                     background: CTA_BG,
@@ -979,6 +1020,7 @@ export default function App() {
               href={HELP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent("help_click", { location: "faq" })}
               style={{ color: "var(--ions-secondary)", fontWeight: 600 }}
             >
               Como criar e gerenciar um Plano de Aula com IA
@@ -1021,6 +1063,7 @@ export default function App() {
             href={APP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent("cta_click", { cta_location: "final", cta_label: "Criar meu primeiro plano", destination: APP_URL })}
             className="inline-flex items-center gap-2 px-10 py-4 rounded-[8px] font-semibold text-lg transition-all hover:opacity-90 hover:shadow-2xl mb-6"
             style={{
               background: "linear-gradient(100deg, #4E008E 0%, #D133C9 50%, #FF7500 100%)",
